@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chucktown Startups | Charleston's startup community</title>
   <meta name="description" content="Chucktown Startups supports, connects and guides entrepreneurs in the Charleston, SC region. Events, a free startup directory and founder programming. A 501(c)(3) non-profit.">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FFFDF6">
   <meta property="og:title" content="Chucktown Startups">
   <meta property="og:description" content="Supporting, connecting and guiding entrepreneurs in the Charleston, SC region.">
@@ -16,28 +17,10 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Chucktown Startups, home">
-      <img src="assets/img/logo.png" alt="Chucktown Startups" width="400" height="293">
-    </a>
-    <nav class="nav-links" id="nav-links" aria-label="Primary">
-      <a href="#events">Events</a>
-      <a href="#programs">Programs</a>
-      <a href="#directory">Directory</a>
-      <a href="#media">Media</a>
-      <a href="#mission">About</a>
-      <a class="nav-login" href="https://www.chucktownstartups.com/Sys/Login">Log in</a>
-      <a class="btn btn-ink btn-sm" href="https://www.chucktownstartups.com/join-us">Join free <span aria-hidden="true">&rarr;</span></a>
-    </nav>
-    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-      <span></span><span></span>
-    </button>
-  </div>
-</header>
+<header id="site-header"></header>
 
 <main id="main">
 
@@ -52,7 +35,7 @@
       </h1>
       <p class="lede">The home of Charleston's startup community. We support, connect and guide the entrepreneurs building companies across the Lowcountry.</p>
       <div class="cta-row">
-        <a class="btn btn-ink" href="https://www.chucktownstartups.com/join-us">List your startup, free <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ink" data-link="join" href="https://www.chucktownstartups.com/join-us">List your startup, free <span aria-hidden="true">&rarr;</span></a>
         <a class="btn btn-ghost" href="#events">See what's on</a>
       </div>
     </div>
@@ -80,8 +63,8 @@
 
   <div class="wrap">
     <dl class="facts">
-      <div><dt>2025</dt><dd>Established</dd></div>
-      <div><dt>501(c)(3)</dt><dd>Non-profit, community run</dd></div>
+      <div><dt>419</dt><dd>Startups in the directory</dd></div>
+      <div><dt>172</dt><dd>Open to outside investment</dd></div>
       <div><dt>16</dt><dd>Sessions to watch on demand</dd></div>
       <div><dt>$0</dt><dd>To list your company</dd></div>
     </dl>
@@ -108,42 +91,11 @@
         <p class="eyebrow">Ecosystem calendar</p>
         <h2 class="display h2">What's on</h2>
       </div>
-      <a class="link-arrow" href="https://www.chucktownstartups.com/events">Full calendar <span aria-hidden="true">&rarr;</span></a>
+      <a class="link-arrow" href="events.html">Full calendar <span aria-hidden="true">&rarr;</span></a>
     </div>
 
     <div class="events" id="event-list">
-      <article class="event reveal" style="--accent:var(--sky)">
-        <div class="event-date"><span class="display">Every</span><b class="display">Wed</b></div>
-        <div class="event-body">
-          <p class="tag">Weekly</p>
-          <h3>1 Million Cups</h3>
-          <p class="event-meta">9:00 to 10:00 AM<br>Frothy Beard Brewing, 1401 Sam Rittenberg Blvd</p>
-          <p class="event-desc">Founders present their business to a supportive room. It is not a pitch. It is a chance to learn and collaborate.</p>
-        </div>
-        <a class="event-link" href="https://www.chucktownstartups.com/events">Details <span aria-hidden="true">&rarr;</span></a>
-      </article>
-
-      <article class="event reveal" style="--accent:var(--sun)" data-end="2026-12-08T19:00:00-05:00">
-        <div class="event-date"><span class="display">Dec</span><b class="display">08</b></div>
-        <div class="event-body">
-          <p class="tag">Workshop</p>
-          <h3>The $0 Launch Plan, by Curated Studios</h3>
-          <p class="event-meta">Tue &middot; 5:30 to 7:00 PM<br>The Work Society Charleston, 1064 Gardner Rd</p>
-          <p class="event-desc">Build your one-sentence pitch live and leave with five free channels to amplify it. Hosted with The Work Society.</p>
-        </div>
-        <a class="event-link" href="https://luma.com/z78mcm2f">Register <span aria-hidden="true">&rarr;</span></a>
-      </article>
-
-      <article class="event reveal" style="--accent:var(--coral)" data-end="2026-12-15T19:30:00-05:00">
-        <div class="event-date"><span class="display">Dec</span><b class="display">15</b></div>
-        <div class="event-body">
-          <p class="tag">Pitch night</p>
-          <h3>5x5 LIVE at Reforged Gaming Lounge</h3>
-          <p class="event-meta">Tue &middot; 5:30 to 7:30 PM<br>8484 Dorchester Rd, North Charleston</p>
-          <p class="event-desc">Networking at 5:30, pitches at 6:00. Open to all local founders and supporters.</p>
-        </div>
-        <a class="event-link" href="https://luma.com/q82e9p0e">RSVP <span aria-hidden="true">&rarr;</span></a>
-      </article>
+      <p class="events-empty">See the <a href="events.html">full calendar</a> for what is coming up.</p>
     </div>
 
     <p class="events-foot">Running something founders should know about? <a href="https://tally.so/r/31gG44">Submit your event</a>.</p>
@@ -181,7 +133,7 @@
         <p class="program-count display">13<small>sessions</small></p>
         <h3>Chucktown U</h3>
         <p>Live webinars that introduce the funds, studios, accelerators and organizations behind Charleston's ecosystem, straight from the people who run them.</p>
-        <a class="link-arrow on-dark" href="https://www.chucktownstartups.com/archives">Watch the archive <span aria-hidden="true">&rarr;</span></a>
+        <a class="link-arrow on-dark" href="archive.html?series=Chucktown+U">Watch the archive <span aria-hidden="true">&rarr;</span></a>
       </article>
       <article class="program reveal">
         <span class="program-bar" style="background:var(--sun)"></span>
@@ -195,7 +147,7 @@
         <p class="program-count display">01<small>and counting</small></p>
         <h3>Founders Roundtable</h3>
         <p>Candid sessions from operators who have been there. Latest: "Do or Die: What Founders Need to Know" with Barry Stamos.</p>
-        <a class="link-arrow on-dark" href="https://www.chucktownstartups.com/archives">Watch the session <span aria-hidden="true">&rarr;</span></a>
+        <a class="link-arrow on-dark" href="https://www.youtube.com/watch?v=JhhqZETXCMM">Watch the session <span aria-hidden="true">&rarr;</span></a>
       </article>
     </div>
   </div>
@@ -207,18 +159,18 @@
     <div class="dir-copy">
       <p class="eyebrow">Startup directory</p>
       <h2 class="display h2">Get on<br>the map.</h2>
-      <p class="lede">A complete directory of startup companies based in the Charleston metro. Investors, talent and partners use it to find you. A company profile is free.</p>
+      <p class="lede">419 companies headquartered in the Charleston metro, searchable by city, stage and who is raising. A company profile is free.</p>
       <div class="cta-row">
-        <a class="btn btn-ink" href="https://www.chucktownstartups.com/join-us">Add your company <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn-ghost" href="https://www.chucktownstartups.com/directory">Browse the directory</a>
+        <a class="btn btn-ink" data-link="join" href="https://www.chucktownstartups.com/join-us">Add your company <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="directory.html">Browse all 419</a>
       </div>
     </div>
-    <div class="dir-art reveal" aria-hidden="true">
-      <div class="dir-search"><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search Charleston startups</span></div>
-      <div class="dir-row"><b style="background:var(--coral)"></b><div><i style="width:46%"></i><i style="width:72%"></i></div><span>Profile</span></div>
-      <div class="dir-row"><b style="background:var(--sky)"></b><div><i style="width:58%"></i><i style="width:64%"></i></div><span>Profile</span></div>
-      <div class="dir-row"><b style="background:var(--sun)"></b><div><i style="width:38%"></i><i style="width:80%"></i></div><span>Profile</span></div>
-      <div class="dir-row dir-you"><b>+</b><div><strong>Your company here</strong><em>Free profile, two minutes</em></div><span>Add</span></div>
+    <div class="dir-art reveal">
+      <form class="dir-search" action="directory.html" method="get" role="search"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" name="q" placeholder="Search Charleston startups" aria-label="Search the startup directory"></form>
+      <div class="dir-row" aria-hidden="true"><b style="background:var(--coral)"></b><div><i style="width:46%"></i><i style="width:72%"></i></div><span>Profile</span></div>
+      <div class="dir-row" aria-hidden="true"><b style="background:var(--sky)"></b><div><i style="width:58%"></i><i style="width:64%"></i></div><span>Profile</span></div>
+      <div class="dir-row" aria-hidden="true"><b style="background:var(--sun)"></b><div><i style="width:38%"></i><i style="width:80%"></i></div><span>Profile</span></div>
+      <a class="dir-row dir-you" data-link="join" href="https://www.chucktownstartups.com/join-us"><b>+</b><div><strong>Your company here</strong><em>A profile is free</em></div><span>Add</span></a>
     </div>
   </div>
 </section>
@@ -238,7 +190,7 @@
         <p class="tag">Newsletter &middot; Monthly</p>
         <h3 class="display">Chucktown Rundown</h3>
         <p>Startup news, founder features, company spotlights and events from across the Charleston metro, in one issue a month.</p>
-        <a class="btn btn-ink btn-sm" href="https://www.chucktownstartups.com/Subscribe">Subscribe <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ink btn-sm" data-link="subscribe" href="https://www.chucktownstartups.com/Subscribe">Subscribe <span aria-hidden="true">&rarr;</span></a>
         <span class="media-stripe" style="background:var(--coral)"></span>
       </article>
       <article class="media-card reveal">
@@ -253,15 +205,15 @@
     <div class="archive">
       <div class="archive-head">
         <h3>Latest sessions on demand</h3>
-        <a class="link-arrow" href="https://www.chucktownstartups.com/archives">All 16 recordings <span aria-hidden="true">&rarr;</span></a>
+        <a class="link-arrow" href="archive.html">All 16 recordings <span aria-hidden="true">&rarr;</span></a>
       </div>
       <ol class="archive-list">
-        <li><a href="https://www.chucktownstartups.com/archives"><time>Nov 4</time><span class="a-title">Introduction to Longleaf Angels</span><span class="a-who">Lenna Macdonald, Julie Hussey</span><span class="a-go" aria-hidden="true">&rarr;</span></a></li>
-        <li><a href="https://www.chucktownstartups.com/archives"><time>Oct 7</time><span class="a-title">Introduction to Spindle Venture Studio</span><span class="a-who">Matthew Gough, Rich Estes</span><span class="a-go" aria-hidden="true">&rarr;</span></a></li>
-        <li><a href="https://www.chucktownstartups.com/archives"><time>Sep 23</time><span class="a-title">Do or Die: What Founders Need to Know</span><span class="a-who">Barry Stamos</span><span class="a-go" aria-hidden="true">&rarr;</span></a></li>
-        <li><a href="https://www.chucktownstartups.com/archives"><time>Aug 26</time><span class="a-title">How Mount Pleasant is rolling out the red carpet for local entrepreneurs</span><span class="a-who">Rebecca Imholz, Matt Brady</span><span class="a-go" aria-hidden="true">&rarr;</span></a></li>
-        <li><a href="https://www.chucktownstartups.com/archives"><time>Aug 5</time><span class="a-title">Introduction to Carolina Venture Studio</span><span class="a-who">Peter Jordan</span><span class="a-go" aria-hidden="true">&rarr;</span></a></li>
-        <li><a href="https://www.chucktownstartups.com/archives"><time>Jul 8</time><span class="a-title">Introduction to SC Forge</span><span class="a-who">Chris Petrella</span><span class="a-go" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="archive.html"><time>Nov 4</time><span class="a-title">Introduction to Longleaf Angels</span><span class="a-who">Lenna Macdonald, Julie Hussey</span><span class="a-go" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="archive.html"><time>Oct 7</time><span class="a-title">Introduction to Spindle Venture Studio</span><span class="a-who">Matthew Gough, Rich Estes</span><span class="a-go" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="archive.html"><time>Sep 23</time><span class="a-title">Do or Die: What Founders Need to Know</span><span class="a-who">Barry Stamos</span><span class="a-go" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="archive.html"><time>Aug 26</time><span class="a-title">How Mount Pleasant is rolling out the red carpet for local entrepreneurs</span><span class="a-who">Rebecca Imholz, Matt Brady</span><span class="a-go" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="archive.html"><time>Aug 5</time><span class="a-title">Introduction to Carolina Venture Studio</span><span class="a-who">Peter Jordan</span><span class="a-go" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="archive.html"><time>Jul 8</time><span class="a-title">Introduction to SC Forge</span><span class="a-who">Chris Petrella</span><span class="a-go" aria-hidden="true">&rarr;</span></a></li>
       </ol>
     </div>
   </div>
@@ -285,7 +237,7 @@
       <a class="desk-item reveal" href="https://tally.so/r/waPZeW"><span class="n display">05</span><strong>Share a video</strong><em>For our YouTube channel</em><span class="go" aria-hidden="true">&rarr;</span></a>
       <a class="desk-item reveal" href="https://tally.so/r/mVAR6N"><span class="n display">06</span><strong>Send news or a press release</strong><em>Funding, launches, hires</em><span class="go" aria-hidden="true">&rarr;</span></a>
       <a class="desk-item reveal" href="https://tally.so/r/31gG44"><span class="n display">07</span><strong>Add an event to the calendar</strong><em>Ecosystem calendar</em><span class="go" aria-hidden="true">&rarr;</span></a>
-      <a class="desk-item desk-join reveal" href="https://www.chucktownstartups.com/join-us"><span class="n display">+</span><strong>Not listed yet?</strong><em>Create your free company profile</em><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="desk-item desk-join reveal" data-link="join" href="https://www.chucktownstartups.com/join-us"><span class="n display">+</span><strong>Not listed yet?</strong><em>Create your free company profile</em><span class="go" aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>
@@ -318,7 +270,7 @@
       <h2 class="display h2">Stay close to<br>the scene.</h2>
       <p class="lede on-dark">One newsletter a month. Every event worth showing up for. And if this community has helped you, help us keep it free.</p>
       <div class="cta-row">
-        <a class="btn btn-sun" href="https://www.chucktownstartups.com/Subscribe">Subscribe to the Rundown <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-sun" data-link="subscribe" href="https://www.chucktownstartups.com/Subscribe">Subscribe to the Rundown <span aria-hidden="true">&rarr;</span></a>
         <a class="btn btn-ghost-dark" href="https://www.zeffy.com/en-US/donation-form/donate-to-chucktown-startups">Donate</a>
       </div>
     </div>
@@ -327,40 +279,9 @@
 
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <img src="assets/img/logo.png" alt="Chucktown Startups" width="400" height="293" loading="lazy">
-      <p>Supporting and strengthening the entrepreneurial ecosystem in the Charleston, SC metro region.</p>
-    </div>
-    <div>
-      <h4>Community</h4>
-      <a href="#events">Events</a>
-      <a href="#programs">Programs</a>
-      <a href="https://www.chucktownstartups.com/directory">Member directory</a>
-      <a href="https://www.chucktownstartups.com/join-us">Join us</a>
-    </div>
-    <div>
-      <h4>Media</h4>
-      <a href="https://www.chucktownstartups.com/Subscribe">Newsletter</a>
-      <a href="https://www.buzzsprout.com/2512710">Podcast</a>
-      <a href="https://www.chucktownstartups.com/archives">Webinar archive</a>
-      <a href="https://www.youtube.com/playlist?list=PLzraKNZFu_kGPbQvLzSg2-Fcx5M3_w3iE">YouTube</a>
-    </div>
-    <div>
-      <h4>Connect</h4>
-      <a href="mailto:toby@chucktownstartups.com">toby@chucktownstartups.com</a>
-      <a href="https://www.linkedin.com/company/chucktown-startups/">LinkedIn</a>
-      <a href="https://www.instagram.com/chucktownstartups/">Instagram</a>
-      <a href="https://www.facebook.com/ChucktownStartups">Facebook</a>
-    </div>
-  </div>
-  <div class="wrap footer-base">
-    <p>&copy; <span id="year">2026</span> Chucktown Startups. A 501(c)(3) non-profit organization. Charleston, SC 29403.</p>
-    <p><a href="https://www.chucktownstartups.com/Terms">Terms of use</a><a href="https://www.chucktownstartups.com/About-us">Investment disclaimer</a></p>
-  </div>
-</footer>
+<footer id="site-footer"></footer>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/home.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+[
+ {
+  "id": "1-million-cups",
+  "title": "1 Million Cups",
+  "tag": "Weekly",
+  "recurring": ["Every", "Wed"],
+  "time": "9:00 to 10:00 AM",
+  "venue": "Frothy Beard Brewing",
+  "address": "1401 Sam Rittenberg Blvd, Charleston, SC",
+  "desc": "Founders present their business to a supportive room. It is not a pitch. It is a chance to learn and collaborate.",
+  "accent": "sky"
+ },
+ {
+  "id": "zero-dollar-launch-plan",
+  "title": "The $0 Launch Plan, by Curated Studios",
+  "tag": "Workshop",
+  "start": "2026-12-08T17:30:00-05:00",
+  "end": "2026-12-08T19:00:00-05:00",
+  "venue": "The Work Society Charleston",
+  "address": "1064 Gardner Rd, Suite 207, Charleston, SC 29407",
+  "desc": "Build your one-sentence pitch live and leave with five free channels to amplify it, plus a worksheet. Hosted by Karissa Noel and Abigail Ray of Curated Studios with Pat Hogan of The Work Society.",
+  "url": "https://luma.com/z78mcm2f",
+  "cta": "Register",
+  "accent": "sun"
+ },
+ {
+  "id": "5x5-live-december-2026",
+  "title": "5x5 LIVE at Reforged Gaming Lounge",
+  "short": "5x5 Live",
+  "blurb": "Five founders. Five minutes each. No pitch decks.",
+  "tag": "Pitch night",
+  "featured": true,
+  "start": "2026-12-15T17:30:00-05:00",
+  "end": "2026-12-15T19:30:00-05:00",
+  "venue": "Reforged Gaming Lounge",
+  "address": "8484 Dorchester Rd, Suite 201, North Charleston, SC 29420",
+  "desc": "Networking at 5:30, pitches at 6:00. Five founders get five minutes each, then the audience asks up to three questions or gives feedback. Open to all local founders and supporters.",
+  "url": "https://luma.com/q82e9p0e",
+  "cta": "RSVP",
+  "alt": { "label": "Apply to pitch", "url": "https://tally.so/r/aQydE2" },
+  "accent": "coral"
+ }
+]

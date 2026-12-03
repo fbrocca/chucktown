@@ -1,32 +1,38 @@
 # Chucktown Startups website
 
-Redesigned homepage for [Chucktown Startups](https://www.chucktownstartups.com), the 501(c)(3) supporting Charleston, SC founders.
+Redesigned site for [Chucktown Startups](https://www.chucktownstartups.com), the 501(c)(3) supporting Charleston, SC founders.
 
-Static site, no build step. Open `index.html` or serve the folder:
+Static site, no build step. Pages load JSON with `fetch`, so serve the folder rather than opening files directly:
 
 ```
 python3 -m http.server 8000
 ```
 
-## Structure
+## Pages
 
-- `index.html`: all content and copy
-- `assets/css/styles.css`: design tokens (logo palette) and layout
-- `assets/js/main.js`: nav, scroll reveals, event expiry
-- `assets/img/`: logo (transparent PNG cut from the current site) and favicon
+- `index.html`: homepage
+- `directory.html`: searchable startup directory (city, stage, open to investment, sort, shareable filter URLs, profile dialog)
+- `events.html`: calendar with add-to-calendar files
+- `archive.html`: recorded sessions and newsletter issues
+- `about.html`, `terms.html`: mission and the investment disclaimer, carried over verbatim
 
-## Design system
+## Data
 
-Colors are sampled from the logo: coral `#F26B54`, sky `#75CFF5`, yellow `#F7D737`, charcoal `#322F31`, cream `#F9F1CB`.
-Display type is Barlow Condensed, body is Inter (Google Fonts).
-The recurring motif is the logo itself: three vertical bars with a tilted charcoal banner.
+All content that changes lives in `data/`:
 
-## Updating events
+- `companies.json`: 419 profiles migrated from the public Wild Apricot directory
+- `events.json`: dated events hide themselves after `end`; set `featured` to put one in the homepage hero
+- `sessions.json`, `newsletters.json`: archive content
 
-Events are hardcoded in `index.html` under `#events`. Each dated card carries `data-end` (ISO timestamp with offset).
-Cards hide themselves once that time passes. The hero "Next up" banner uses the same attribute and falls back to a generic calendar card.
+## Code
 
-## Dependencies on the current platform
+- `assets/js/site.js`: shared header and footer, nav, data helpers, event rendering
+- `assets/js/home.js`, `directory.js`, `pages.js`: per-page behavior
+- `assets/css/styles.css`: design tokens from the logo palette, then layout
 
-Login, join, directory, archives, subscribe and event detail links point at the existing Wild Apricot site on `www.chucktownstartups.com`.
-If this site takes over that hostname, move Wild Apricot to a subdomain and update those links.
+## Still on Wild Apricot
+
+Three links remain, all defined once in `CT.links` at the top of `assets/js/site.js`: join, newsletter subscribe, and profile login.
+They move when the new backend (profile submission, owner edits, admin approval) is live.
+
+Every page carries `noindex` while this is a preview. Remove the robots meta tag at launch.

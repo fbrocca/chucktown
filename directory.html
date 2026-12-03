@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Startup directory | Chucktown Startups</title>
+  <meta name="description" content="Search 419 startups headquartered in the Charleston, SC metro by city, stage and who is raising.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFDF6">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="directory">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="chip-bars" aria-hidden="true"><i></i><i></i><i></i></span>Startup directory</p>
+    <h1 class="display page-title"><span id="dir-total">419</span> Charleston startups</h1>
+    <p class="lede">Every company here is headquartered in the Charleston metro. Search by name or what they do, then narrow by city, stage or who is open to investment.</p>
+  </div>
+</section>
+<section class="dir-app">
+  <div class="wrap">
+    <div class="dir-tools" id="dir-tools">
+      <label class="dir-q">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="q" placeholder="Search by company, founder or service" autocomplete="off" aria-label="Search the directory">
+      </label>
+      <select id="city" aria-label="City"><option value="">All cities</option></select>
+      <select id="sort" aria-label="Sort">
+        <option value="az">A to Z</option>
+        <option value="new">Newest founded</option>
+        <option value="team">Largest team</option>
+      </select>
+    </div>
+    <div class="dir-chips" id="stages" role="group" aria-label="Stage"></div>
+    <div class="dir-status">
+      <p id="dir-count" aria-live="polite">Loading the directory&hellip;</p>
+      <a class="link-arrow" data-link="join" href="https://www.chucktownstartups.com/join-us">Add your company, free <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="dir-grid" id="grid"></div>
+    <div class="dir-more"><button class="btn btn-ghost" id="more" hidden>Show more</button></div>
+    <p class="dir-note">Profiles are self submitted by members and are not independently verified. A listing is not an endorsement or an offer of securities. See the <a href="terms.html">investment disclaimer</a>.</p>
+  </div>
+</section>
+
+<dialog class="profile" id="profile" aria-labelledby="p-name"></dialog>
+<noscript><p class="wrap">The directory needs JavaScript. You can also email toby@chucktownstartups.com.</p></noscript>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/directory.js" defer></script>
+</body>
+</html>

@@ -3,12 +3,14 @@
   'use strict';
   var CT = window.CT = {};
 
-  // The only links that still depend on the old Wild Apricot site. Change them here when the new backend is live.
-  CT.links = {
-    join: 'https://www.chucktownstartups.com/join-us',
-    subscribe: 'https://www.chucktownstartups.com/Subscribe',
-    login: 'https://www.chucktownstartups.com/Sys/Login'
-  };
+  // Web app URL of the Google Apps Script attached to the directory sheet (see apps-script/Code.gs).
+  // Empty: the site runs on the static files in data/ and the forms point at the old site.
+  CT.api = '';
+
+  var OLD = 'https://www.chucktownstartups.com';
+  CT.links = CT.api
+    ? { join: 'join.html', subscribe: '#subscribe', login: 'join.html?edit=1' }
+    : { join: OLD + '/join-us', subscribe: OLD + '/Subscribe', login: OLD + '/Sys/Login' };
   CT.tz = 'America/New_York';
 
   CT.esc = function (s) {
@@ -16,11 +18,32 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
-  CT.json = function (name) {
+  CT.file = function (name) {
     return fetch('data/' + name + '.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error(name + ' ' + r.status);
       return r.json();
     });
+  };
+  // Live data from the sheet. Rejects on timeout, a bad response or an empty table.
+  CT.sheet = function (name) {
+    if (!CT.api) return Promise.reject(new Error('no api'));
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, 8000);
+    return fetch(CT.api + '?t=' + name, { signal: ctl.signal }).then(function (r) { return r.json(); }).then(function (d) {
+      clearTimeout(timer);
+      if (!Array.isArray(d) || !d.length) throw new Error('empty');
+      return d;
+    });
+  };
+  // Sheet first, static file as the fallback.
+  CT.json = function (name) {
+    return CT.sheet(name).catch(function () { return CT.file(name); });
+  };
+  // POST to the sheet. text/plain keeps the browser from sending a preflight the script cannot answer.
+  CT.send = function (payload) {
+    return fetch(CT.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, error: 'Could not reach the server. Check your connection and try again.' }; });
   };
   CT.host = function (u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
 
@@ -47,6 +70,10 @@
   if (footer) {
     footer.className = 'footer';
     footer.innerHTML =
+      (CT.api ? '<div class="wrap"><form class="subscribe" id="subscribe" novalidate><div><h3 class="display">Chucktown Rundown</h3><p>Startup news, founder features and events. One issue a month.</p></div>' +
+        '<div class="subscribe-row"><input type="email" name="email" placeholder="you@company.com" aria-label="Email address" required autocomplete="email">' +
+        '<input type="text" name="website_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<button class="btn btn-ink" type="submit">Subscribe <span aria-hidden="true">&rarr;</span></button></div><p class="form-msg" role="status"></p></form></div>' : '') +
       '<div class="wrap footer-grid">' +
       '<div class="footer-brand"><img src="assets/img/logo.png" alt="Chucktown Startups" width="380" height="280" loading="lazy">' +
       '<p>Supporting and strengthening the entrepreneurial ecosystem in the Charleston, SC metro region.</p></div>' +
@@ -61,6 +88,21 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-link]'), function (a) {
     var u = CT.links[a.getAttribute('data-link')];
     if (u) a.href = u;
+  });
+
+  var sub = document.getElementById('subscribe');
+  if (sub) sub.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = sub.querySelector('.form-msg'), btn = sub.querySelector('button');
+    var email = sub.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; msg.className = 'form-msg err'; return; }
+    btn.disabled = true; msg.textContent = 'Subscribing\u2026'; msg.className = 'form-msg';
+    CT.send({ type: 'subscribe', email: email, website_url: sub.website_url.value, source: page }).then(function (r) {
+      btn.disabled = false;
+      msg.textContent = r.ok ? 'You are on the list.' : (r.error || 'Something went wrong.');
+      msg.className = 'form-msg ' + (r.ok ? 'ok' : 'err');
+      if (r.ok) sub.reset();
+    });
   });
 
   /* ---------- Nav behavior ---------- */

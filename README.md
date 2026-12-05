@@ -30,9 +30,20 @@ All content that changes lives in `data/`:
 - `assets/js/home.js`, `directory.js`, `pages.js`: per-page behavior
 - `assets/css/styles.css`: design tokens from the logo palette, then layout
 
-## Still on Wild Apricot
+## Backend: one Google Sheet
 
-Three links remain, all defined once in `CT.links` at the top of `assets/js/site.js`: join, newsletter subscribe, and profile login.
-They move when the new backend (profile submission, owner edits, admin approval) is live.
+The "Chucktown Startups Directory" Google Sheet is the database and the admin screen. Tabs: Companies, Subscribers, Events, Sessions.
+
+- `apps-script/Code.gs` is the whole backend. It lives inside the sheet (Extensions > Apps Script) and is deployed as a web app.
+- It serves approved companies, events and sessions as JSON, and appends join, update and subscribe submissions as rows.
+- A new profile arrives with Status `Pending`. Setting Status to `Approved` publishes it. Email, Notes and Submitted are never served.
+- Update requests arrive as `Pending edit` rows that reference the original; copy the changes over and delete the request row.
+
+To connect the site, paste the web app URL into `CT.api` at the top of `assets/js/site.js`.
+While `CT.api` is empty the site runs on the static files in `data/` and the join, subscribe and update links point at the old Wild Apricot site.
+With it set, pages read the sheet first and fall back to `data/` if the script is unreachable, so `data/` doubles as a snapshot.
+
+- `join.html` + `assets/js/join.js`: the listing form, and the update form at `join.html?edit=<id>`
+- `data/*.csv`: the exports used to load the sheet. The sheet is the source of truth once loaded.
 
 Every page carries `noindex` while this is a preview. Remove the robots meta tag at launch.

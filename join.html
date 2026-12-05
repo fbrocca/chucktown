@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>List your startup | Chucktown Startups</title>
+  <meta name="description" content="Add your company to the Chucktown Startups directory. Free for businesses headquartered in the Charleston, SC metro.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFDF6">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="join">
+<a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="chip-bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="j-eyebrow">Startup directory</span></p>
+    <h1 class="display page-title" id="j-title">List your startup</h1>
+    <p class="lede" id="j-lede">Free. The only requirement for listing is that your business is headquartered in the Charleston Metro Region and isn't affiliated with a national or regional parent company.</p>
+  </div>
+</section>
+
+<section class="join">
+  <div class="wrap join-grid">
+    <form class="form" id="join-form" novalidate>
+      <fieldset>
+        <legend>The company</legend>
+        <label class="field"><span>Company name <b>*</b></span><input type="text" name="name" required maxlength="120" autocomplete="organization"></label>
+        <label class="field"><span>Website</span><input type="text" name="website" placeholder="yourcompany.com" maxlength="300" inputmode="url"></label>
+        <label class="field"><span>City <b>*</b></span><input type="text" name="city" required list="cities" maxlength="60" placeholder="Charleston"><datalist id="cities"><option>Charleston</option><option>Mount Pleasant</option><option>North Charleston</option><option>Summerville</option><option>Goose Creek</option><option>Johns Island</option><option>James Island</option><option>Daniel Island</option><option>West Ashley</option><option>Ladson</option></datalist></label>
+        <label class="field field-wide"><span>What you do</span><textarea name="services" rows="3" maxlength="400" placeholder="One or two sentences. This is what people search."></textarea></label>
+        <div class="field-row">
+          <label class="field"><span>Year founded</span><input type="number" name="founded" placeholder="2025" min="1900" max="2100" inputmode="numeric"></label>
+          <label class="field"><span>Team size</span><input type="number" name="employees" placeholder="1" min="0" max="99999" inputmode="numeric"></label>
+        </div>
+        <label class="field"><span>Stage</span><select name="stage"><option value="">Choose one</option><option>Idea</option><option>Pre-seed</option><option>Seed</option><option>Early stage</option><option>Growth</option><option>Mature</option><option>Exit</option></select></label>
+        <div class="field"><span>Seeking outside investment?</span><div class="seg"><label><input type="radio" name="raising" value="No" checked><i>No</i></label><label><input type="radio" name="raising" value="Yes"><i>Yes</i></label></div></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>You</legend>
+        <label class="field"><span>Your name <b>*</b></span><input type="text" name="contact" required maxlength="120" autocomplete="name"></label>
+        <label class="field"><span>Email <b>*</b></span><input type="email" name="email" required maxlength="120" autocomplete="email"><small>Never shown on the site. We use it to confirm changes with you.</small></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Links <em>optional</em></legend>
+        <label class="field"><span>LinkedIn</span><input type="text" name="linkedin" placeholder="linkedin.com/company/..." maxlength="300"></label>
+        <label class="field"><span>Instagram</span><input type="text" name="instagram" placeholder="instagram.com/..." maxlength="300"></label>
+        <label class="field"><span>Facebook</span><input type="text" name="facebook" placeholder="facebook.com/..." maxlength="300"></label>
+        <label class="field"><span>TikTok</span><input type="text" name="tiktok" placeholder="tiktok.com/@..." maxlength="300"></label>
+        <label class="field"><span>X</span><input type="text" name="x" placeholder="x.com/..." maxlength="300"></label>
+        <label class="field"><span>Local memberships and affiliations</span><input type="text" name="affiliations" placeholder="Harbor Entrepreneur Center, SCRA..." maxlength="300"></label>
+      </fieldset>
+
+      <input type="text" name="website_url" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check"><input type="checkbox" name="eligible" required><span>My business is headquartered in the Charleston Metro Region and isn't affiliated with a national or regional parent company.</span></label>
+      <p class="form-msg" id="join-msg" role="alert"></p>
+      <div class="form-actions">
+        <button class="btn btn-ink" type="submit" id="join-submit">Submit for review <span aria-hidden="true">&rarr;</span></button>
+        <p>By submitting you agree to the <a href="terms.html">terms of use</a>. Profiles are public once approved.</p>
+      </div>
+    </form>
+
+    <div class="form-done" id="join-done" hidden>
+      <span class="done-mark" aria-hidden="true"></span>
+      <h2 class="display h2 h2-sm" id="done-title">Got it.</h2>
+      <p class="lede" id="done-text">Your profile is in the review queue. It goes live in the directory once a volunteer approves it.</p>
+      <div class="cta-row"><a class="btn btn-ink" href="directory.html">Browse the directory <span aria-hidden="true">&rarr;</span></a><a class="btn btn-ghost" href="events.html">See what's on</a></div>
+    </div>
+
+    <aside class="join-side">
+      <h2>What happens next</h2>
+      <ol>
+        <li><b class="display">01</b><p>You submit this form. No account, no password.</p></li>
+        <li><b class="display">02</b><p>A volunteer reviews it and approves it.</p></li>
+        <li><b class="display">03</b><p>Your company appears in the directory, searchable by city, stage and what you do.</p></li>
+      </ol>
+      <p class="join-edit" id="j-switch">Already listed? <a href="directory.html">Find your company</a> and choose "Update it" on your profile.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/join.js" defer></script>
+</body>
+</html>

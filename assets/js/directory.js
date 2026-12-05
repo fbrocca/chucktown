@@ -79,13 +79,13 @@
       row('Stage', x(c.stage)) + row('Seeking outside investment', c.raising ? 'Yes' : 'No') + row('Contact', x(c.contact)) + row('Affiliations', x(c.affiliations)) + '</dl>' +
       '<div class="p-links">' + (c.website ? '<a class="btn btn-ink btn-sm" href="' + x(c.website) + '" target="_blank" rel="noopener nofollow">' + x(CT.host(c.website)) + ' <span aria-hidden="true">&nearr;</span></a>' : '') +
       link('LinkedIn', c.linkedin) + link('Instagram', c.instagram) + link('Facebook', c.facebook) + link('TikTok', c.tiktok) + link('X', c.x) + '</div>' +
-      '<p class="p-foot">Self submitted and not independently verified. <a href="' + CT.links.login + '">Is this your company? Update it.</a></p>';
+      '<p class="p-foot">Self submitted and not independently verified. <a href="' + (CT.api ? 'join.html?edit=' + c.id : CT.links.login) + '">Is this your company? Update it.</a></p>';
     if (!d.open) d.showModal();
     d.scrollTop = 0;
   }
   function route() { var m = location.hash.match(/^#c(\d+)$/); if (m) open(m[1]); else if ($('profile').open) $('profile').close(); }
 
-  CT.json('companies').then(function (data) {
+  function load(data) {
     all = data;
     all.forEach(function (c) {
       c._n = c.name.toLowerCase();
@@ -103,8 +103,11 @@
       '<button data-raising="1" class="raise">Open to investment <small>' + all.filter(function (c) { return c.raising; }).length + '</small></button>';
     $('q').value = state.q; $('city').value = state.city; $('sort').value = state.sort;
     apply(); route();
-  }).catch(function () {
-    $('dir-count').textContent = 'The directory could not load. Refresh to try again.';
+  }
+  CT.file('companies').then(load).catch(function () {
+    if (!CT.api) $('dir-count').textContent = 'The directory could not load. Refresh to try again.';
+  }).then(function () {
+    return CT.sheet('companies').then(load).catch(function () {});
   });
 
   var timer;

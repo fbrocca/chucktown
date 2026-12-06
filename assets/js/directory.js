@@ -13,6 +13,19 @@
     var w = name.replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/);
     return ((w[0] || '?').charAt(0) + (w[1] ? w[1].charAt(0) : '')).toUpperCase();
   }
+  // Logo tile. Falls back to coloured initials when there is no logo or the image fails.
+  var sheetLogos = {};
+  function logoSrc(c) { return c.logo === 'sheet' ? sheetLogos[c.id] : c.logo; }
+  function tile(c) {
+    var src = logoSrc(c), bg = 'background:var(--' + COLORS[c.id % 3] + ')';
+    if (!src) return '<span class="co-tile" data-tile="' + c.id + '" style="' + bg + '">' + x(initials(c.name)) + '</span>';
+    return '<span class="co-tile has-logo" data-tile="' + c.id + '" data-i="' + x(initials(c.name)) + '" data-bg="' + bg + '"><img src="' + x(src) + '" alt="" loading="lazy" decoding="async"></span>';
+  }
+  document.addEventListener('error', function (e) {
+    var t = e.target, p = t && t.parentNode;
+    if (!t || t.tagName !== 'IMG' || !p || !p.classList || !p.classList.contains('has-logo')) return;
+    p.classList.remove('has-logo'); p.setAttribute('style', p.getAttribute('data-bg')); p.textContent = p.getAttribute('data-i');
+  }, true);
   function meta(c) {
     var m = [c.city];
     if (c.founded) m.push('Founded ' + c.founded);
@@ -21,7 +34,7 @@
   }
   function card(c) {
     return '<a class="co" href="#c' + c.id + '" data-id="' + c.id + '">' +
-      '<span class="co-tile" style="background:var(--' + COLORS[c.id % 3] + ')">' + x(initials(c.name)) + '</span>' +
+      tile(c) +
       '<span class="co-main"><strong>' + x(c.name) + '</strong><em>' + x(meta(c)) + '</em></span>' +
       (c.services ? '<span class="co-desc">' + x(c.services) + '</span>' : '') +
       '<span class="co-tags">' + (c.stage ? '<i>' + x(c.stage) + '</i>' : '') + (c.raising ? '<i class="raise">Open to investment</i>' : '') + '</span></a>';
@@ -71,7 +84,7 @@
     if (!c) { if (d.open) d.close(); return; }
     d.innerHTML =
       '<form method="dialog"><button class="p-close" aria-label="Close">&times;</button></form>' +
-      '<div class="p-head"><span class="co-tile" style="background:var(--' + COLORS[c.id % 3] + ')">' + x(initials(c.name)) + '</span>' +
+      '<div class="p-head">' + tile(c) +
       '<div><h2 id="p-name">' + x(c.name) + '</h2><p>' + x(c.city) + ', South Carolina</p></div></div>' +
       '<div class="co-tags">' + (c.stage ? '<i>' + x(c.stage) + '</i>' : '') + (c.raising ? '<i class="raise">Open to investment</i>' : '') + '</div>' +
       (c.services ? '<p class="p-desc">' + x(c.services) + '</p>' : '') +
@@ -85,7 +98,10 @@
   }
   function route() { var m = location.hash.match(/^#c(\d+)$/); if (m) open(m[1]); else if ($('profile').open) $('profile').close(); }
 
+  var known = {};
   function load(data) {
+    // An older backend script does not send logos at all: keep the ones from the static snapshot in that case.
+    data.forEach(function (c) { if (c.logo === undefined) { if (known[c.id]) c.logo = known[c.id]; } else known[c.id] = c.logo; });
     all = data;
     all.forEach(function (c) {
       c._n = c.name.toLowerCase();
@@ -108,6 +124,16 @@
     if (!CT.api) $('dir-count').textContent = 'The directory could not load. Refresh to try again.';
   }).then(function () {
     return CT.sheet('companies').then(load).catch(function () {});
+  }).then(function () {
+    // Logos uploaded through the form live in the sheet and arrive in one extra request.
+    if (!all.some(function (c) { return c.logo === 'sheet'; })) return;
+    return CT.sheet('logos').then(function (list) {
+      list.forEach(function (l) { sheetLogos[l.id] = l.logo; });
+      all.forEach(function (c) {
+        if (c.logo !== 'sheet' || !sheetLogos[c.id]) return;
+        Array.prototype.forEach.call(document.querySelectorAll('[data-tile="' + c.id + '"]'), function (el) { el.outerHTML = tile(c); });
+      });
+    }).catch(function () {});
   });
 
   var timer;

@@ -21,6 +21,7 @@ python3 -m http.server 8000
 All content that changes lives in `data/`:
 
 - `companies.json`: 419 profiles migrated from the public Wild Apricot directory
+- `assets/logos/<id>.webp`: 382 logos (347 from Wild Apricot, 35 from company website icons). The sheet's Logo column points at them; logos uploaded through the form are stored in that column as image text and served by `?t=logos`
 - `events.json`: dated events hide themselves after `end`; set `featured` to put one in the homepage hero
 - `sessions.json`, `newsletters.json`: archive content
 

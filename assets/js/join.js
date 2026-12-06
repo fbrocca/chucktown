@@ -8,6 +8,46 @@
 
   function say(text, kind) { msg.textContent = text; msg.className = 'form-msg ' + (kind || ''); }
 
+  /* Logo: shrink in the browser to a small image so it fits in one spreadsheet cell. */
+  var logo = '', file = $('logo-file'), preview = $('logo-preview'), clear = $('logo-clear');
+  function showLogo(src) {
+    preview.className = 'co-tile' + (src ? ' has-logo' : '');
+    preview.innerHTML = src ? '<img src="' + CT.esc(src) + '" alt="">' : 'Logo';
+  }
+  function shrink(img) {
+    var sizes = [160, 128, 96, 64], types = ['image/webp', 'image/jpeg'];
+    for (var i = 0; i < sizes.length; i++) {
+      var k = Math.min(1, sizes[i] / Math.max(img.naturalWidth, img.naturalHeight));
+      var c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      var g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height);
+      for (var t = 0; t < types.length; t++) {
+        var u = c.toDataURL(types[t], 0.86);
+        if (u.indexOf('data:' + types[t]) === 0 && u.length <= 40000) return u;
+      }
+    }
+    return '';
+  }
+  if (file) {
+    file.addEventListener('change', function () {
+      var f = file.files[0];
+      if (!f) return;
+      if (f.size > 8e6) { file.value = ''; return say('That logo file is over 8 MB. Please pick a smaller one.', 'err'); }
+      var url = URL.createObjectURL(f), img = new Image();
+      img.onload = function () {
+        logo = img.naturalWidth ? shrink(img) : '';
+        URL.revokeObjectURL(url);
+        if (!logo) { file.value = ''; return say('We could not read that image. Try a PNG or JPG.', 'err'); }
+        showLogo(logo); clear.hidden = false; say('');
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); file.value = ''; say('We could not read that image. Try a PNG or JPG.', 'err'); };
+      img.src = url;
+    });
+    clear.addEventListener('click', function () { logo = ''; file.value = ''; showLogo(''); clear.hidden = true; });
+  }
+
   if (!CT.api) {
     // Backend not connected yet: send people to the form that works.
     form.hidden = true;
@@ -31,6 +71,7 @@
         });
         form.raising.value = c.raising ? 'Yes' : 'No';
         $('j-title').textContent = 'Update ' + c.name;
+        if (c.logo && c.logo !== 'sheet') showLogo(c.logo);   // current logo; picking a file replaces it
       }).catch(function () {});
     }
   }
@@ -54,6 +95,7 @@
       if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; }
       else data[el.name] = el.value.trim();
     });
+    if (logo) data.logo = logo;
     btn.disabled = true; say('Sending…');
     CT.send(data).then(function (r) {
       btn.disabled = false;

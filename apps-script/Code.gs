@@ -4,10 +4,11 @@
  * Lives inside the "Chucktown Startups Directory" spreadsheet (Extensions > Apps Script).
  * Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone.
  *
- * GET  ?t=companies|events|sessions  returns public JSON for the website.
+ * GET  ?t=companies|events|sessions|logos  returns public JSON for the website.
  * POST {type: join|edit|subscribe}   appends a row for an admin to review.
  *
  * Nothing here ever returns the Email, Notes or Submitted columns.
+ * The Logo column holds either a path to a file on the website or an uploaded image as text. Clear the cell to remove a logo.
  */
 
 var TZ = 'America/New_York';
@@ -20,7 +21,7 @@ function book_() { return SpreadsheetApp.getActive() || SpreadsheetApp.openById(
 
 function doGet(e) {
   var t = (e && e.parameter && e.parameter.t) || 'companies';
-  var readers = { companies: companies_, events: events_, sessions: sessions_ };
+  var readers = { companies: companies_, events: events_, sessions: sessions_, logos: logos_ };
   if (!readers[t]) return json_({ error: 'unknown table' });
   return json_(readers[t]());
 }
@@ -61,8 +62,18 @@ function companies_() {
     put_(o, 'services', s_(r.Services)); put_(o, 'affiliations', s_(r.Affiliations));
     put_(o, 'employees', parseInt(r.Employees, 10) || ''); put_(o, 'founded', parseInt(r.Founded, 10) || '');
     put_(o, 'stage', s_(r.Stage)); put_(o, 'raising', yes_(r.Raising));
+    // Logo cell: a file path on the website, or an image uploaded through the form (served by ?t=logos).
+    var logo = s_(r.Logo);
+    o.logo = LOGO_PATH.test(logo) ? logo : LOGO_DATA.test(logo) ? 'sheet' : '';   // always present, so the site knows an empty cell means no logo
     return o;
   });
+}
+
+var LOGO_PATH = /^assets\/logos\/[A-Za-z0-9._-]+$/;
+var LOGO_DATA = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/;
+function logos_() {
+  return rows_('Companies').filter(function (r) { return s_(r.Status).toLowerCase() === 'approved' && LOGO_DATA.test(s_(r.Logo)); })
+    .map(function (r) { return { id: Number(r.ID) || 0, logo: s_(r.Logo) }; });
 }
 
 function iso_(v) {
@@ -109,6 +120,9 @@ function submit_(d) {
   if (!name || !contact || !city) return { ok: false, error: 'Company, your name and city are required.' };
   if (!email) return { ok: false, error: 'Please enter a valid email address.' };
 
+  var logo = s_(d.logo);
+  if (logo.length > 45000 || !LOGO_DATA.test(logo)) logo = '';   // a cell holds 50,000 characters
+
   var lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
@@ -129,7 +143,7 @@ function submit_(d) {
       'Services': clean_(d.services, 400), 'Affiliations': clean_(d.affiliations, 300),
       'Employees': team >= 0 && team < 100000 ? team : '', 'Founded': year > 1900 && year < 2100 ? year : '',
       'Stage': clean_(d.stage, 30), 'Raising': d.raising === true || yes_(d.raising) ? 'Yes' : 'No',
-      'Submitted': new Date(),
+      'Submitted': new Date(), 'Logo': logo,
       'Notes': edit ? 'Update request for existing listing ' + clean_(d.existing_id, 20) + '. Copy the changes onto that row, then delete this one.' : 'New submission from the website.'
     };
     sh.appendRow(head.map(function (h) { return rec.hasOwnProperty(h) ? rec[h] : ''; }));
@@ -139,7 +153,7 @@ function submit_(d) {
   if (NOTIFY) {
     try {
       MailApp.sendEmail(Session.getEffectiveUser().getEmail(), (edit ? 'Profile update request: ' : 'New directory submission: ') + name,
-        name + ' (' + city + ') submitted by ' + contact + ' <' + email + '>.\n\nReview it in the Companies tab and set Status to Approved:\n' + book_().getUrl());
+        name + ' (' + city + ') submitted by ' + contact + ' <' + email + '>.' + (logo ? ' Logo included.' : '') + '\n\nReview it in the Companies tab and set Status to Approved:\n' + book_().getUrl());
     } catch (err) { /* notification is best effort */ }
   }
   return { ok: true };

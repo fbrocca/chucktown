@@ -11,7 +11,7 @@
  * The Logo column holds either a path to a file on the website or an uploaded image as text. Clear the cell to remove a logo.
  */
 
-var VERSION = '2026-12-06b';     // bump on every change, so ?t=version shows what is deployed
+var VERSION = '2026-12-06c';     // bump on every change, so ?t=version shows what is deployed
 var TZ = 'America/New_York';
 var MAX_PENDING = 300;          // stop accepting submissions if the review queue is flooded
 var NOTIFY = true;              // email the script owner when a profile is submitted
@@ -155,9 +155,11 @@ function submit_(d) {
   }
   if (NOTIFY) {
     try {
-      MailApp.sendEmail(recipients_(), (edit ? 'Profile update request: ' : 'New directory submission: ') + name,
+      var to = recipients_();
+      MailApp.sendEmail(to, (edit ? 'Profile update request: ' : 'New directory submission: ') + name,
         name + ' (' + city + ') submitted by ' + contact + ' <' + email + '>.' + (logo ? ' Logo included.' : '') + '\n\nReview it in the Companies tab and set Status to Approved:\n' + book_().getUrl());
-    } catch (err) { /* notification is best effort */ }
+      status_('Sent to ' + to.split(',').length + ' recipient(s)');
+    } catch (err) { status_('FAILED: ' + err); }   // best effort: the submission is already saved
   }
   return { ok: true };
 }
@@ -165,7 +167,7 @@ function submit_(d) {
 // The account that deployed the script, plus any addresses listed in the Settings tab
 // (row "Notification emails", separated by commas). Addresses stay in the sheet, never in this code.
 function recipients_() {
-  var to = [Session.getEffectiveUser().getEmail()];
+  var to = [email_(Session.getEffectiveUser().getEmail())].filter(String);
   var sh = book_().getSheetByName('Settings');
   if (sh && sh.getLastRow() > 0) {
     sh.getRange(1, 1, sh.getLastRow(), 2).getValues().forEach(function (r) {
@@ -173,6 +175,26 @@ function recipients_() {
     });
   }
   return to.join(',');
+}
+
+// Record the outcome of the last notification in the Settings tab, so a failure is visible in the sheet.
+function status_(text) {
+  try {
+    var sh = book_().getSheetByName('Settings');
+    if (!sh) return;
+    var keys = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 1).getValues().map(function (r) { return s_(r[0]).toLowerCase(); });
+    var row = keys.indexOf('last notification') + 1 || sh.getLastRow() + 1;
+    sh.getRange(row, 1, 1, 3).setValues([['Last notification', Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm') + '  ' + text, 'Written by the script. Shows whether the last notification email went out.']]);
+  } catch (err) { /* never block a submission on this */ }
+}
+
+// Run this from the editor (pick testEmail in the toolbar, click Run) to check that email works.
+// Google asks for the email permission here if it was never granted.
+function testEmail() {
+  var to = recipients_();
+  MailApp.sendEmail(to, 'Chucktown Startups: test email', 'If you can read this, website notifications work.');
+  status_('Test email sent to ' + to.split(',').length + ' recipient(s)');
+  Logger.log('Sent to ' + to.split(',').length + ' recipient(s). Emails left today: ' + MailApp.getRemainingDailyQuota());
 }
 
 function subscribe_(d) {

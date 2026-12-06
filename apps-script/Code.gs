@@ -11,6 +11,7 @@
  * The Logo column holds either a path to a file on the website or an uploaded image as text. Clear the cell to remove a logo.
  */
 
+var VERSION = '2026-12-06b';     // bump on every change, so ?t=version shows what is deployed
 var TZ = 'America/New_York';
 var MAX_PENDING = 300;          // stop accepting submissions if the review queue is flooded
 var NOTIFY = true;              // email the script owner when a profile is submitted
@@ -21,6 +22,8 @@ function book_() { return SpreadsheetApp.getActive() || SpreadsheetApp.openById(
 
 function doGet(e) {
   var t = (e && e.parameter && e.parameter.t) || 'companies';
+  // Which code is live, and how many people get notification emails (a count only, never the addresses).
+  if (t === 'version') return json_({ version: VERSION, notify: recipients_().split(',').length });
   var readers = { companies: companies_, events: events_, sessions: sessions_, logos: logos_ };
   if (!readers[t]) return json_({ error: 'unknown table' });
   return json_(readers[t]());

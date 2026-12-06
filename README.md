@@ -38,6 +38,7 @@ The "Chucktown Startups Directory" Google Sheet is the database and the admin sc
 - `apps-script/Code.gs` is the whole backend. It lives inside the sheet (Extensions > Apps Script) and is deployed as a web app.
 - It serves approved companies, events and sessions as JSON, and appends join, update and subscribe submissions as rows.
 - A new profile arrives with Status `Pending`. Setting Status to `Approved` publishes it. Email, Notes and Submitted are never served.
+- Each submission emails the account that deployed the script, plus any addresses in the Settings tab (row `Notification emails`, comma separated).
 - Update requests arrive as `Pending edit` rows that reference the original; copy the changes over and delete the request row.
 
 The site is connected through `CT.api` at the top of `assets/js/site.js`, which holds the script's web app URL.

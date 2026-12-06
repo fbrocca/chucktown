@@ -152,11 +152,24 @@ function submit_(d) {
   }
   if (NOTIFY) {
     try {
-      MailApp.sendEmail(Session.getEffectiveUser().getEmail(), (edit ? 'Profile update request: ' : 'New directory submission: ') + name,
+      MailApp.sendEmail(recipients_(), (edit ? 'Profile update request: ' : 'New directory submission: ') + name,
         name + ' (' + city + ') submitted by ' + contact + ' <' + email + '>.' + (logo ? ' Logo included.' : '') + '\n\nReview it in the Companies tab and set Status to Approved:\n' + book_().getUrl());
     } catch (err) { /* notification is best effort */ }
   }
   return { ok: true };
+}
+
+// The account that deployed the script, plus any addresses listed in the Settings tab
+// (row "Notification emails", separated by commas). Addresses stay in the sheet, never in this code.
+function recipients_() {
+  var to = [Session.getEffectiveUser().getEmail()];
+  var sh = book_().getSheetByName('Settings');
+  if (sh && sh.getLastRow() > 0) {
+    sh.getRange(1, 1, sh.getLastRow(), 2).getValues().forEach(function (r) {
+      if (/^notification emails?$/i.test(s_(r[0]))) s_(r[1]).split(/[,;\s]+/).forEach(function (a) { a = email_(a); if (a && to.indexOf(a) === -1) to.push(a); });
+    });
+  }
+  return to.join(',');
 }
 
 function subscribe_(d) {

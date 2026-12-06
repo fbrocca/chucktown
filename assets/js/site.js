@@ -5,7 +5,7 @@
 
   // Web app URL of the Google Apps Script attached to the directory sheet (see apps-script/Code.gs).
   // Empty: the site runs on the static files in data/ and the forms point at the old site.
-  CT.api = '';
+  CT.api = 'https://script.google.com/macros/s/AKfycbwbTYyeWKzpBacwxZtvcxkVmeuTK47zlerBEX_k0FWGh0s79lHRImAx-Wag-QNUJAjleg/exec';
 
   var OLD = 'https://www.chucktownstartups.com';
   CT.links = CT.api

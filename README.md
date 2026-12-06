@@ -39,9 +39,11 @@ The "Chucktown Startups Directory" Google Sheet is the database and the admin sc
 - A new profile arrives with Status `Pending`. Setting Status to `Approved` publishes it. Email, Notes and Submitted are never served.
 - Update requests arrive as `Pending edit` rows that reference the original; copy the changes over and delete the request row.
 
-To connect the site, paste the web app URL into `CT.api` at the top of `assets/js/site.js`.
-While `CT.api` is empty the site runs on the static files in `data/` and the join, subscribe and update links point at the old Wild Apricot site.
-With it set, pages read the sheet first and fall back to `data/` if the script is unreachable, so `data/` doubles as a snapshot.
+The site is connected through `CT.api` at the top of `assets/js/site.js`, which holds the script's web app URL.
+Pages read the sheet first and fall back to the static files in `data/` if the script is unreachable, so `data/` doubles as a snapshot.
+If `CT.api` is emptied, the site runs on `data/` alone and the join, subscribe and update links point back at the old Wild Apricot site.
+
+The script is currently deployed as a standalone project from a board member's Google account. To move it, paste `Code.gs` into a new project under the Chucktown account, deploy as a web app (Execute as: Me, Who has access: Anyone) and replace the URL in `CT.api`.
 
 - `join.html` + `assets/js/join.js`: the listing form, and the update form at `join.html?edit=<id>`
 - `data/*.csv`: the exports used to load the sheet. The sheet is the source of truth once loaded.

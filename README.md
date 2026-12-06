@@ -44,7 +44,7 @@ The site is connected through `CT.api` at the top of `assets/js/site.js`, which 
 Pages read the sheet first and fall back to the static files in `data/` if the script is unreachable, so `data/` doubles as a snapshot.
 If `CT.api` is emptied, the site runs on `data/` alone and the join, subscribe and update links point back at the old Wild Apricot site.
 
-The script is currently deployed as a standalone project from a board member's Google account. To move it, paste `Code.gs` into a new project under the Chucktown account, deploy as a web app (Execute as: Me, Who has access: Anyone) and replace the URL in `CT.api`.
+The script is deployed from the Chucktown Google account, which also receives the notification email for each submission. To change the code, paste `Code.gs` into the sheet's script editor, then Deploy > Manage deployments > edit > New version. That keeps the same URL.
 
 - `join.html` + `assets/js/join.js`: the listing form, and the update form at `join.html?edit=<id>`
 - `data/*.csv`: the exports used to load the sheet. The sheet is the source of truth once loaded.

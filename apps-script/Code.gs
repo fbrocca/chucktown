@@ -14,6 +14,10 @@ var TZ = 'America/New_York';
 var MAX_PENDING = 300;          // stop accepting submissions if the review queue is flooded
 var NOTIFY = true;              // email the script owner when a profile is submitted
 
+// Works both inside the sheet (bound script) and as a standalone project at script.google.com.
+var SHEET_ID = '1QlVse-93jKHv8c7Qj6YO4F40IIBT14gp9x7OeHF78ng';
+function book_() { return SpreadsheetApp.getActive() || SpreadsheetApp.openById(SHEET_ID); }
+
 function doGet(e) {
   var t = (e && e.parameter && e.parameter.t) || 'companies';
   var readers = { companies: companies_, events: events_, sessions: sessions_ };
@@ -36,7 +40,7 @@ function doPost(e) {
 /* ---------- reads ---------- */
 
 function rows_(name) {
-  var v = SpreadsheetApp.getActive().getSheetByName(name).getDataRange().getValues();
+  var v = book_().getSheetByName(name).getDataRange().getValues();
   var head = v.shift().map(function (h) { return String(h).trim(); });
   return v.filter(function (r) { return r.join('') !== ''; }).map(function (r) {
     var o = {};
@@ -108,7 +112,7 @@ function submit_(d) {
   var lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    var sh = SpreadsheetApp.getActive().getSheetByName('Companies');
+    var sh = book_().getSheetByName('Companies');
     var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); });
     var statusCol = head.indexOf('Status');
     if (statusCol >= 0 && sh.getLastRow() > 1) {
@@ -135,7 +139,7 @@ function submit_(d) {
   if (NOTIFY) {
     try {
       MailApp.sendEmail(Session.getEffectiveUser().getEmail(), (edit ? 'Profile update request: ' : 'New directory submission: ') + name,
-        name + ' (' + city + ') submitted by ' + contact + ' <' + email + '>.\n\nReview it in the Companies tab and set Status to Approved:\n' + SpreadsheetApp.getActive().getUrl());
+        name + ' (' + city + ') submitted by ' + contact + ' <' + email + '>.\n\nReview it in the Companies tab and set Status to Approved:\n' + book_().getUrl());
     } catch (err) { /* notification is best effort */ }
   }
   return { ok: true };
@@ -147,7 +151,7 @@ function subscribe_(d) {
   var lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    var sh = SpreadsheetApp.getActive().getSheetByName('Subscribers');
+    var sh = book_().getSheetByName('Subscribers');
     var last = sh.getLastRow();
     if (last > 5000) return { ok: false, error: 'Please try again later.' };
     var have = last > 1 ? sh.getRange(2, 1, last - 1, 1).getValues().map(function (r) { return String(r[0]).toLowerCase(); }) : [];
